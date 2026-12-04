@@ -9,5 +9,5 @@ structure List: Stack =
         fun cons (x, s) = x :: s
         fun head s = hd s
         fun tail s = tl s
-    
+      
     end
