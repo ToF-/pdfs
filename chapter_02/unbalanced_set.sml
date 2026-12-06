@@ -10,16 +10,21 @@ struct
 
   val empty = E
 
-  fun member (x,E) = false
-    | member (x, T(a, y, b)) =
-    if Element.lt (x, y) then member(x, a)
-    else if Element.lt(y, x) then member(x, b)
-    else true
+  fun member (x, s) =
+  let 
+    fun find (x, E, c) = Element.eq(x,c)
+      | find (x, T(a, y, b), c) =
+      if Element.lt (x, y) then find(x, a, c)
+      else find(x, b, y)
+  in
+    find (x, s, x)
+  end
 
-  fun insert (x, E) = T(E, x, E)
-    | insert (x, s as T (a, y, b)) =
-    if Element.lt (x, y) then T (insert (x, a), y, b)
-    else if Element.lt (y, x) then T (a, y, insert (x, b))
-    else s
-end
+
+    fun insert (x, E) = T(E, x, E)
+      | insert (x, s as T (a, y, b)) =
+      if Element.lt (x, y) then T (insert (x, a), y, b)
+      else if Element.lt (y, x) then T (a, y, insert (x, b))
+      else s
+  end
 
