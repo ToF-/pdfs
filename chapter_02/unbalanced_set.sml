@@ -12,12 +12,13 @@ struct
 
   fun member (x, s) =
   let 
-    fun find (x, E, c) = Element.eq(x,c)
+    fun find (x, E, NONE) = false
+      | find (x, E, SOME c) = Element.eq(x,c)
       | find (x, T(a, y, b), c) =
       if Element.lt (x, y) then find(x, a, c)
-      else find(x, b, y)
+      else find(x, b, SOME y)
   in
-    find (x, s, x)
+    find (x, s, NONE)
   end
 
 
