@@ -12,25 +12,26 @@ struct
 
   fun member (x, s) =
   let 
-    fun find (x, E, NONE) = false
-      | find (x, E, SOME c) = Element.eq(x,c)
-      | find (x, T(a, y, b), c) =
-      if Element.lt (x, y) then find(x, a, c)
-      else find(x, b, SOME y)
+    fun find (E, NONE) = false
+      | find (E, SOME c) = Element.eq(x,c)
+      | find (T(a, y, b), c) =
+      if Element.lt (x, y) then find(a, c)
+      else find(b, SOME y)
   in
-    find (x, s, NONE)
+    find (s, NONE)
   end
 
 
   fun insert (x, s) = 
   let 
-    fun insert_ex E = T(E, x, E)
-      | insert_ex (T (a, y, b)) = 
-      if Element.lt (x, y) then T (insert_ex a, y, b)
-      else if Element.lt (y, x) then T (a, y, insert_ex b)
-      else raise EXIST
+    fun insert_ex (E, NONE) = T(E, x, E)
+      | insert_ex (E, SOME c) = if Element.eq(x,c) then raise EXIST
+                                else T(E, x, E)
+      | insert_ex (T (a, y, b), c) = 
+      if Element.lt (x, y) then T (insert_ex (a, c), y, b)
+      else T (a, y, insert_ex (b,SOME y))
   in 
-    insert_ex s handle EXIST => s
+    insert_ex (s, NONE) handle EXIST => s
   end
   end
 
