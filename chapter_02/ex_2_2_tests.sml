@@ -6,8 +6,8 @@ val assert_bool_eq = assert_equal Bool.toString
 
 fun runTests () = 
 let 
-  val s = IntSet.insert(4807,IntSet.insert(17, IntSet.insert(23,
-  IntSet.insert(42, IntSet.empty))));
+  val s = IntSet.insert(42, IntSet.insert(4807,IntSet.insert(17, IntSet.insert(23,
+  IntSet.insert(42, IntSet.empty)))));
 in 
   assert_bool_eq ( IntSet.member(423,s)) false;
   assert_bool_eq ( IntSet.member(42,s)) true;
