@@ -1,6 +1,6 @@
 use "unbalanced_map.sml";
 use "int_map.sml";
-use "unit_test.sml";
+use "../unit_test.sml";
 
 
 val assert_string_eq = assert_equal (fn x => x)

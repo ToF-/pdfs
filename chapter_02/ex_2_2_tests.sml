@@ -1,6 +1,6 @@
 use "unbalanced_set.sml";
 use "int_set.sml";
-use "unit_test.sml";
+use "../unit_test.sml";
 
 val assert_bool_eq = assert_equal Bool.toString
 

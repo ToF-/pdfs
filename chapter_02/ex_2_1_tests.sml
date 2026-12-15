@@ -1,4 +1,4 @@
-use "unit_test.sml";
+use "../unit_test.sml";
 use "ex_2_1.sml";
 
 fun listToString (elemToStr : 'a -> string) (xs : 'a list) : string =
