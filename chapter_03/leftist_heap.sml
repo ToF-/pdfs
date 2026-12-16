@@ -29,7 +29,32 @@ struct
     if Elem.leq(x,y) then makeT (x, a1, merge(b1, h2))
     else makeT (y, a2, merge(h1, b2))
 
-  fun insert(x,h) = merge (T (1,x,E,E), h)
+  fun insert(x,E) = T(1,x,E,E)
+    | insert(x, T(r,y,a,b)) =
+      if Elem.leq(x,y) then
+        if rank a > rank b then
+          let val c = insert(y,b);
+          in T(rank c + 1, x, a, c)
+          end
+        else
+
+          let val c = insert(y, a);
+          in T(r, x, c, b)
+          end
+        else
+        if rank a > rank b then
+          let val c = insert(x,b);
+          in T(rank c + 1, y, a, c)
+          end
+        else
+          let val c = insert(x, a);
+          in T(r, y, c, b)
+          end
+
+
+
+
+
 
 
   fun findMin E = raise EMPTY
