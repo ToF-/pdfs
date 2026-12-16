@@ -15,3 +15,6 @@ fun assert_equal (toStr : ''a -> string) (actual : ''a) (expected : ''a) : unit 
     if actual = expected then ()
     else raise TestFailure ("Expected " ^ toStr expected ^ ", but got " ^ toStr actual)
 
+
+val assert_int_eq = assert_equal Int.toString
+
