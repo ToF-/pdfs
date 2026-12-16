@@ -9,8 +9,13 @@ struct
 
   exception EMPTY
 
+  (* rank = length of right spine (path to the rightmost node) *)
+
   fun rank E = 0
     | rank (T (r, _, _, _)) = r
+
+  (* grow a tree while satisfying the leftist heap property:
+  rank of left subtree ≥ rank of right subtree *)
 
   fun makeT (x, a, b) = if rank a >= rank b then T (rank b + 1, x, a, b)
                         else T (rank a + 1, x, b, a)
@@ -26,9 +31,19 @@ struct
 
   fun insert(x,h) = merge (T (1,x,E,E), h)
 
+
   fun findMin E = raise EMPTY
     | findMin (T (_,x,a,b)) = x
   fun deleteMin E = raise EMPTY
     | deleteMin (T(_,x,a,b)) = merge(a,b)
 
+  fun pretty_print to_s h =
+  let
+    fun tabs n = CharVector.tabulate (n, fn _ => #"\t" );
+    fun pp l E = (tabs l) ^ "E\n"
+      | pp l (T (r, x, a, b)) = (tabs l) ^ "T " ^ (Int.toString r) ^ " " ^ (to_s x) ^
+      "\n" ^ pp (l + 1) b ^ "\n" ^ pp (l + 1) a ^ "\n"
+  in 
+    pp 0 h
+  end
 end
