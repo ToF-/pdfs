@@ -27,8 +27,8 @@ struct
     | weight (T (w, _, _, _)) = w
 
   fun makeW (x, a, b) =
-    if weight a >= weight b then T (weight b + 1, x, a, b)
-    else T (weight a + 1, x, b, a)
+    if weight a >= weight b then T (1 + weight b + weight a, x, a, b)
+    else T (1 + weight a + weight b, x, b, a)
 
   fun isEmpty E = true
     | isEmpty _ = false
