@@ -4,10 +4,7 @@ use "int_heap.sml";
 
 fun runTests () =
     let
-      val h = IntHeap.insert(17,
-      IntHeap.insert(23,
-      IntHeap.insert(42,
-      IntHeap.empty)))
+      val h = IntHeap.fromList([42,23,17])
     in
         assert_int_eq 17 (IntHeap.findMin h);
         assert_int_eq 23 (IntHeap.findMin (IntHeap.deleteMin h));

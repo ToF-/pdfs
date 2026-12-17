@@ -51,23 +51,25 @@ struct
           in T(r, y, c, b)
           end
 
-
-  fun heaps [] = []
-    | heaps (x::xs) = T(1,x,E,E) :: heaps xs
-
-  fun pairs [] = []
-    | pairs [h] = [h]
-    | pairs (h::g::gs) = merge(h,g) :: pairs gs
-
-  fun mergePairs [] = []
-    | mergePairs [x] = [x]
-    | mergePairs xs = mergePairs (pairs xs)
-
-  fun first [] = raise Empty
-    | first (x::xs) = x
-
   fun fromList [] = raise Empty
-    | fromList xs = first (mergePairs(heaps xs))
+    | fromList xs = 
+    let
+      fun heaps [] = []
+        | heaps (x::xs) = T(1,x,E,E) :: heaps xs
+
+      fun pairs [] = []
+        | pairs [h] = [h]
+        | pairs (h::g::gs) = merge(h,g) :: pairs gs
+
+      fun mergePairs [] = []
+        | mergePairs [x] = [x]
+        | mergePairs xs = mergePairs (pairs xs)
+
+      fun first [] = raise Empty
+        | first (x::xs) = x
+          in 
+            first (mergePairs(heaps xs))
+          end
 
 
   fun findMin E = raise EMPTY
@@ -81,7 +83,7 @@ struct
     fun pp l E = (tabs l) ^ "E\n"
       | pp l (T (r, x, a, b)) = (tabs l) ^ "T " ^ (Int.toString r) ^ " " ^ (to_s x) ^
       "\n" ^ pp (l + 1) b ^ "\n" ^ pp (l + 1) a ^ "\n"
-          in 
-            pp 0 h
-          end
-end
+    in 
+      pp 0 h
+    end
+  end
