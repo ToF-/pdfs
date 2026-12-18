@@ -94,13 +94,13 @@ struct
   fun prettyPrint to_s h =
     let
       fun tabs n =
-        CharVector.tabulate (n, fn _ => #"\t");
+        CharVector.tabulate (n, fn _ => #" ");
       fun pp l E =
-            (tabs l) ^ "E\n"
+            (tabs l) ^ "E"
         | pp l (T (r, x, a, b)) =
             (tabs l) ^ "T " ^ (Int.toString r) ^ " " ^ (to_s x) ^ "\n"
-            ^ pp (l + 1) b ^ "\n" ^ pp (l + 1) a ^ "\n"
+            ^ pp (l + 1) b ^ "\n" ^ pp (l + 1) a ^ " "
     in
-      pp 0 h
+      pp 0 h ^ "\n"
     end
 end
