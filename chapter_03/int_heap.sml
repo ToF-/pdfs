@@ -1,9 +1,9 @@
 use "ordered.sml";
 use "heap.sml";
 use "int_ordered.sml";
-use "leftist_heap.sml";
+use "binomial_heap.sml";
 
-structure IntHeap = LeftistHeap(IntOrdered)
+structure IntHeap = BinomialHeap(IntOrdered)
 
 fun pp h = (print (IntHeap.prettyPrint Int.toString h));
 val e = IntHeap.empty;
