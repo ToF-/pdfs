@@ -33,11 +33,26 @@ struct
   fun isEmpty E = true
     | isEmpty _ = false
 
+  (*
   fun merge (h, E) = h
     | merge (E, h) = h
     | merge (h1 as T (_, x, a1, b1), h2 as T (_, y, a2, b2)) =
         if Elem.leq (x, y) then makeW (x, a1, merge (b1, h2))
         else makeW (y, a2, merge (h1, b2))
+        *)
+
+
+  fun merge(h, E) = h
+    | merge(E, h) = h
+    | merge(h1 as T (_, x, a1, b1), h2 as T (_, y, a2, b2)) =
+    let 
+      val a = if Elem.leq (x, y) then a1 else a2;
+      val b = if Elem.leq (x, y) then merge (b1, h2) else merge (h1, b2);
+      val w = weight a + weight b + 1;
+    in
+      if weight a >= weight b then T (w, x, a, b)
+      else T (w, y, b, a)
+    end
 
   fun insert(x,h) = merge( T(1, x, E, E), h)
 
