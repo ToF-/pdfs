@@ -44,14 +44,28 @@ struct
 
   fun merge(h, E) = h
     | merge(E, h) = h
-    | merge(h1 as T (_, x, a1, b1), h2 as T (_, y, a2, b2)) =
+    | merge(h1 as T (w1, x, a1, b1), h2 as T (w2, y, a2, b2)) =
     let 
-      val a = if Elem.leq (x, y) then a1 else a2;
-      val b = if Elem.leq (x, y) then merge (b1, h2) else merge (h1, b2);
-      val w = weight a + weight b + 1;
-    in
-      if weight a >= weight b then T (w, x, a, b)
-      else T (w, y, b, a)
+      val w = w1 + w2
+    in 
+      if Elem.leq (x,y) then 
+        let
+          val wb = weight b1 + w2
+        in
+          if weight a1 >= wb then
+            T (w, x, a1, merge (b1, h2))
+          else
+            T (w, x, merge (b1, h2), a1)
+        end
+          else
+            let
+              val wb = w1 + weight b2
+            in
+              if weight a2 >= wb then
+                T (w, y, a2, merge (h1, b2))
+              else
+                T (w, y, merge (h1, b2), a2)
+            end
     end
 
   fun insert(x,h) = merge( T(1, x, E, E), h)

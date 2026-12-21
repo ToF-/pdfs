@@ -1,0 +1,149 @@
+
+Ce directeur semble opérer le raisonnement exactement inverse qui sous-tend un usage efficace (parce que raisonné) de l'IA en développement : selon lui le code généré par l'IA possèdera la plus souvent une forme de qualité sui generis et quand ce n'est pas le cas, l'IA saura précisément pointer ce qui doit être corrigé. 
+
+
+
+Trois calamités entâchent, à des degrés divers selon les personnes et les groupes, la sphère politique pour moi :
+
+
+
+
+- les promesses hors sol qui ne seront jamais tenues
+
+
+
+- les opérations frauduleuses en vue de financer l'action politique (je ne parle même pas de s'enrichir)
+
+
+
+
+- les appels (parfois sous-entendus, parfois sans vergogne) à tourmenter une minorité. 
+
+> Le véritable malaise n’est pas sur scène.
+> Il est dans cette époque devenue tellement hystérique qu’elle ne sait plus faire la différence entre une plaisanterie maladroite et une humiliation publique.
+
+Le buzz sur « l’époque histérique » est d’une stupidité absolue.
+
+Regardez simplement la séquence entière.
+
+Les français parlent-ils beaucoup de cet échange entre Arthur Mensch et Jensen Huang ? Oui.
+Est-ce qu'ils font beaucoup de bruit à propos de pas grand chose ? Oui.
+Est-ce que ça veut dire qu'ils sont outragés ? Absolument pas.
+
+On n'exprime pas nos positions ou même nos réactions viscérales ici. On fait du bruit sur internet, à la télé, partout, pour parler de l'actualité en ayant l'air de tout comprendre et de s'y connaître.
+
+Notre époque n'est pas "hystérique". Il vous a juste semblé qu'un petit accent réac' ainsi qu'une touche psychologisante donnerait à votre post un surplus d'impressions.
+
+Et ça marche. 
+
+△
+
+Premièrement : Distinguer une estimation d'une promess
+
+Une estimation c'est la probabilité qu'une tâche soit réalisée dans un délai, un budget et des conditions données. Si on fait varier (comme des curserus) le délai, le budget, et les conditions, on obtient une probabilité différente. (Imaginer une courbe en cloche).
+
+Une promesse, c'est un engagement à réaliser une tâche dans le délai et les budgets et conditions convenues. (Imaginer un losange sur un planning: un jalon.
+
+Si vous produisez une estimation et que votre interlocuteur prend celle-ci pour une promesse, il y a maldonne, avec possibilité que le temps se gâte à mesure qu'on approche dudit délai.
+
+Si votre interlocuteur voudrait pouvoir faire une promesse (par ex. à ses "parties prenantes" terme barbare signifiant : des gens pas impliqués mais qu'il faut satisfaire) et a besoins d'estimations, alors là s'ouvre une conversation intéressante pour lui comme pour vous : vous pouvez 
+a) jouer avec les différents curseurs
+b) expliquer la forme des courbes en cloches obtenues
+c) et surtout *chasser* les ambiguïtés, éliminer le superflu, traquer les incohérences
+
+
+
+
+
+
+
+
+
+> Et vous que faites-vous quand vous recevez un PRD "rédigé" par vos parties prenantes ?
+
+Je me demande où ces "parties prenantes" ont passé les 30 dernières années.
+
+Fun fact : il est parfaitement possible de réaliser des logiciels corrects, fiables et utilisables sans écrire des Documents d'Exigences Produit. 
+
+C'est d'ailleurs le principal apport des démarches agiles que d'avoir montré qu'une équipe peut résoudre des problèmes complexes sans pour autant passer par la transmission (et donc l'accumulation) de demandes écrites.
+
+Cette approche a certes été mise à mal par l'industrie du service, qui tire un large bénéfice de projets artificiellement organisés en silos qui s'étirent dans le temps tout en produisant des résultats moyens.
+
+Lorsqu'un développeur veut se faire comprendre d'un autre développeur, il est très rare qu'il se mette à lui écrire un document. Dans son équipe, on écrit des documents pour conserver des connaissances, pas pour se transmettre des demandes. Mais lorsqu'un "client" (ou "business analyst" ou "product owner" ou "product manager", on va finir par tomber sur le terme correct) veut se faire comprendre des développeurs, il *doit* écrire un document d'exigence produit (ou un "scenario utilisateur"
+ou "épique" etc.). Il serait plus efficace et moins coûteux -- et parfois plus difficile -- de se parler devant un écran ou un tableau blanc, mais le processus veut qu'on s'écrive, et qu'on reste à distance.
+
+L'IA, qui permet (entre autres prodiges) de remplacer toute personne munie d'un clavier par un perroquet stochastique, ne change pas énormément la situation de base, seulement le débit de production. Pendant que tout le monde s'émerveille devant ce flot tout en considérant la consommation en tokens,, dans l'entreprise de 2026 votre équipe continue à travailler comme un bureau d'étude des années 60. 
+
+
+
+
+
+
+
+
+
+
+
+
+🎭 🪶 🪦
+
+
+Soufiane Keli
+
+Hey Garry Larson, j'ai pillé un petit peu ton travail, pour l'adapter à mes idées. Merci pour le dessin gratuit. Sans rancune.
+
+C'est bien ce que je dis. Rien à battre.
+
+Je me souviens des cris d'orfraies chez certains employeurs quand il s'avérait qu'un concurrent avait repompé des slides.
+
+Puisqu'on parle d'IA, utilisons la, une fois n'est pas coutume. Prompte sur google:
+
+si je photocopie un dessin protégé par des droits d'auteurs, et le modifie un petit peu, est-ce que j'ai le droit d'utiliser cette photocopie dans un espace public ou commercial ?
+
+Le résultat va te couper le souffle.
+
+
+
+
+That one is easy. 
+
+0. we ship code/modules/apps into production
+1. we understand and refine these code/modules/apps' objectives
+2. we understand and refine the constraints around these objectives
+3. we understand and explicit specific difficulties and their workaround
+4. we devise and implement a default prevention strategy (detecting and fixing defects) for the code/modules/apps we have in charge
+5. we devise and implement a testing strategy (looking for problems) for the code/modules/apps we have in charge
+6. we model the code/modules/apps with the help of a more or less formal notation so that all the other tasks are made easier
+7. we version our work, clarify specific difficulties and document architecture decisions
+8. we communicate efficiently with our peers, clients and managers
+9. we frequently update our practical and theoretical knowledge so that we can fill our inevitable gaps facing the immensity of the field and of enterprise creativity
+
+I don't know of any professional developer who would officialy state: "nah, I won't do that". 
+I don't know of any hiring company that would deem it too long a a list 
+
+
+△
+
+> Et si l'IA n'allait pas détruire le poste de développeur mais plutôt celui du PO ?
+
+Le poste de PO a été détruit il y a longtemps déjà, lorsque dans sa sagesse l'industrie du conseil a établi que l'essentiel du job consiste à rédiger des user stories, surveiller l'activité et négocier les estimations.
+
+Le product owning est une forme de leadership, qui relève de l'art de conduire un produit vers une certaine destination, essentiellement à travers des interactions répétées et cohérentes avec les acteurs concernés ("stake holders", et "devs"). Ceci est beaucoup moins facile à capturer, marketer et former que l'art (élémentaire en réalité) de rédiger des user stories.
+
+La métaphore de l'idiot qui regarde le doigt quand on lui montre la lune s'applique à l'ensemble de l'industrie du conseil depuis que l'agile est devenu mainstream. Sauf que ce n'est pas particulièrement idiot : c'était le moyen le plus immédiat de transformer cette nouveauté en service facturable. 
+
+La lune : des équipes multi-compétentes et cohérentes, qui réalisent en des temps records des produits particulièrement adaptés aux utilisateurs parce que construit avec leur aide. (La réaction initiale de l'industrie ca. 2000 = "c'est faux, ça ne peut pas marcher, vous n'y pensez pas.")
+
+Le doigt : une liste résiduelle d'artefacts utilisés par ces équipes : burn down chart, post-it, user stories, points de vélocité, tailles de T-shirt, modèles de User Stories, user story technique, epics, check list. (L'état de l'art actuel de l'industrie a intégré ces artefacts, dans un agile "sûr" (Safe) ie. du pilotage de projet multi-équipes qui livre en prod dans un an, et dans lequel rédiger des users stories est devenu un job à temps plein).
+
+Il se trouve que les LLMs excellent à produire des artefacts qui ressemblent à s'y méprendre à ce que produiraient des personnes. On pourrait prédire sans trop se tromper que si votre job consiste uniquement à produire des artefacts (des users stories, des morceaux de code, des courriers) une IA plus ou moins supervisée peut le faire, modulo la casse sociale. 
+
+En revanche, conduire un produit vers une destination à travers des interactions répétées et cohérentes avec une équipe, une IA ne peut pas le faire, entre autres parce que ça n'a pas beaucoup de sens.
+
+Je sais que beaucoup de gens (notamment sur ce r.s.) commencent à affirmer qu'ils préfèrent travailler avec des IAs qu'avec des personnes. Ce sentiment s'appelle tout simplement la solitude, et il appelle à des remèdes qui sont hors de portée du conseil en agile comme de l'insdustrie de l'IA. 
+
+
+
+
+
+
