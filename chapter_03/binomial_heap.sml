@@ -44,14 +44,13 @@ struct
 
   fun prettyPrint to_s h = 
   let
-    fun tabs n = 
-      CharVector.tabulate (n, fn _ => #" ");
-  fun pp l [] = (tabs l) ^ "[]"
-    | pp l (Node (r, x, c) :: ts) =
-      (tabs l) ^ "Node " ^ (Int.toString r) ^ " " ^ (to_s x) ^ "\n" 
-      ^ pp (l + 1) ts
+  fun pp [] = "]"
+    | pp [Node (r, x, c)] = (Int.toString r) ^ "#" ^ (to_s x) ^ " [" ^ pp c ^
+    "]]"
+    | pp (Node (r, x, c) :: ts) =
+      (Int.toString r) ^ "#" ^ (to_s x) ^ " [" ^ pp c ^ "," ^ pp ts
   in
-    pp 0 h ^ "\n"
+    "[" ^ pp h ^ "\n"
   end
 
   fun fromList xs = foldl insert empty xs
