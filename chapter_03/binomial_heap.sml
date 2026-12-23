@@ -35,7 +35,17 @@ struct
     let val (t', ts') = removeMinTree ts
     in if Elem.leq (root t, root t') then (t, ts) else (t', t::ts') end
 
-  fun findMin ts = let val (t, _) = removeMinTree ts in root t end
+  (* fun findMin ts = let val (t, _) = removeMinTree ts in root t end *)
+
+  fun findMin [] = raise Empty
+    | findMin [t] = root t
+    | findMin (t :: ts) =
+    let
+      val x = root t;
+      val y = findMin ts;
+    in 
+      if Elem.leq (x, y) then x else y
+    end
 
   fun deleteMin ts =
   let val (Node (_, x, ts1), ts2) = removeMinTree ts
