@@ -7,4 +7,5 @@ sig
   val insert: Elem * Set -> Set
   val member: Elem * Set -> bool
   val fromList: Elem list -> Set
+  val prettyPrint: (Elem -> string) -> Set -> string
 end

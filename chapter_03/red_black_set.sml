@@ -37,4 +37,10 @@ struct
 
   fun fromList xs = foldl insert empty xs
 
+  fun prettyPrint _ E = "E"
+    | prettyPrint to_s (T( B, a, x, b)) = "B(" ^ (prettyPrint to_s a) ^ " " ^
+    (to_s x) ^" " ^ (prettyPrint to_s b) ^ ")"
+    | prettyPrint to_s (T( R, a, x, b)) = "R(" ^ (prettyPrint to_s a) ^ " " ^
+    (to_s x) ^" " ^ (prettyPrint to_s b) ^ ")"
+
   end
